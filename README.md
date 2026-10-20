@@ -56,6 +56,8 @@ NEXT_PUBLIC_API_URL=http://127.0.0.1:8000
 
 When `NEXT_PUBLIC_API_URL` is not set, the frontend falls back to the existing experimental hosted API at `https://bitcoinpreviewer.up.railway.app`. Because this is a public browser environment variable, do not store secrets in it.
 
+> The hosted API at `bitcoinpreviewer.up.railway.app` is no longer online (checked on 2026-10-20). To use the app, run the backend from [`fiap-ml-engineering-tech-challenges/Part-4`](https://github.com/Knust06/fiap-ml-engineering-tech-challenges/tree/main/Part-4) locally and set `NEXT_PUBLIC_API_URL`.
+
 The frontend consumes:
 
 - `GET /get-prices`
