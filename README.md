@@ -2,6 +2,8 @@
 
 Personal and academic frontend for exploring historical asset prices and consuming an experimental Bitcoin price prediction API.
 
+You can explore the interface without a backend. The original hosted API is offline, so price lookups and predictions require a compatible API.
+
 This is the current interface. The original HTML, CSS, and JavaScript implementation is preserved in [`Knust06/bitcoin-predictor-web-legacy`](https://github.com/Knust06/bitcoin-predictor-web-legacy).
 
 ## Features
@@ -54,14 +56,14 @@ Create `.env.local` in the project root to use a local or alternative API instan
 NEXT_PUBLIC_API_URL=http://127.0.0.1:8000
 ```
 
-When `NEXT_PUBLIC_API_URL` is not set, the frontend falls back to the existing experimental hosted API at `https://bitcoinpreviewer.up.railway.app`. Because this is a public browser environment variable, do not store secrets in it.
-
-> The hosted API at `bitcoinpreviewer.up.railway.app` is no longer online (checked on 2026-10-20). To use the app, run the backend from [`fiap-ml-engineering-tech-challenges/Part-4`](https://github.com/Knust06/fiap-ml-engineering-tech-challenges/tree/main/Part-4) locally and set `NEXT_PUBLIC_API_URL`.
+Without `NEXT_PUBLIC_API_URL`, the client falls back to the offline endpoint. Because this is a public browser environment variable, do not store secrets in it.
 
 The frontend consumes:
 
 - `GET /get-prices`
 - `POST /predict-bitcoin`
+
+For example, the client sends a JSON body like `{"prices":[100,101,102]}` to `POST /predict-bitcoin` and reads the `prediction` field from a response such as `{"prediction":103}`. The fictional values illustrate the data format. The required series length depends on the backend.
 
 ## Project structure
 
@@ -75,7 +77,7 @@ public/       Static assets
 
 ## Project scope
 
-This repository contains only personal and academic code. The FastAPI backend and Machine Learning model are separate from this frontend. Professional source code is maintained in private Azure Repos and is not published here.
+This repository contains only personal and academic code. The FastAPI backend and Machine Learning model are separate from this frontend.
 
 ## Financial disclaimer
 
